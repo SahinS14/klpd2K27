@@ -23,3 +23,19 @@ window.unmountHero = () => {
 };
 
 playOpening();
+
+const soundtrack = document.querySelector('#site-soundtrack');
+const soundButton = document.querySelector('#site-sound-toggle');
+soundButton.addEventListener('click', async () => {
+  if (soundtrack.paused) {
+    try {
+      await soundtrack.play();
+      soundButton.setAttribute('aria-pressed', 'true');
+      soundButton.setAttribute('aria-label', 'Turn soundtrack off');
+    } catch {}
+  } else {
+    soundtrack.pause();
+    soundButton.setAttribute('aria-pressed', 'false');
+    soundButton.setAttribute('aria-label', 'Turn soundtrack on');
+  }
+});
