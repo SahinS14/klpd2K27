@@ -93,7 +93,6 @@ export default function TrainHero() {
       <header className="scene-controls">
         <a className="scene-brand" href="#/" aria-label="Kalpadrishya home"><span aria-hidden="true">✳</span></a>
         <div className="scene-actions">
-          <button id="site-sound-toggle" className="scene-sound" type="button" aria-label="Toggle soundtrack" aria-pressed="false"><span aria-hidden="true">♫</span></button>
           <button className="scene-motion" type="button" onClick={() => { wantsPlayback.current = !playing; loop.current?.paused(playing); setPlaying(!playing); }} aria-label={playing ? 'Pause journey' : 'Play journey'}>{playing ? 'Ⅱ' : '▶'}</button>
           <button className="menu-toggle" type="button" aria-controls="projection-menu" aria-expanded="false" aria-haspopup="dialog"><span>Menu</span><span className="menu-icon" aria-hidden="true" /></button>
         </div>

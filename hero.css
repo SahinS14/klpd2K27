@@ -1142,21 +1142,3 @@ body:has(.cinema-journey) > header {
   .restored-journey .festival-title { top: 23%; }
   .restored-journey .scene-countdown { top: 36%; }
 }
-
-.restored-journey .scene-sound {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 1px solid #fff1d988;
-  border-radius: 50%;
-  background: #211626dd;
-  color: #fff1d7;
-  font-size: 24px;
-  line-height: 1;
-  box-shadow: 0 3px 16px #090712aa;
-  cursor: pointer;
-}
-.restored-journey .scene-sound[aria-pressed="true"] { color: #ffd278; box-shadow: 0 0 18px #ffbd6577; }
-.restored-journey .scene-sound:focus-visible { outline: 2px solid #ffcf70; outline-offset: 3px; }

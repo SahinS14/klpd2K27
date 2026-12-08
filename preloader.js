@@ -12,7 +12,6 @@ export function playOpening() {
   const intro = document.querySelector('#opening-montage');
   const navigation = performance.getEntriesByType('navigation')[0];
   if (!['', '#/', '#/home'].includes(location.hash) || navigation?.type === 'back_forward') return;
-  if (!intro || !intro.showModal) return;
 
   const montage = intro.querySelector('.opening-pages');
   const scene = montage.querySelector('.opening-scene');
@@ -21,45 +20,10 @@ export function playOpening() {
   const title = intro.querySelector('.opening-title');
   const light = intro.querySelector('.opening-light');
   const ink = title.querySelector('.opening-title-ink');
-  const skip = intro.querySelector('.opening-skip');
-  const sound = document.querySelector('#site-sound-toggle');
-  const soundtrack = document.querySelector('#site-soundtrack');
+  const skip = intro.querySelector('button');
   const shutter = intro.querySelectorAll('.opening-shutter');
   const timeline = gsap.timeline({paused: true, onComplete: finish});
   let active = true;
-
-  sound.addEventListener('click', async () => {
-    if (soundtrack.paused) {
-      try {
-        await soundtrack.play();
-        sound.setAttribute('aria-label', 'Turn soundtrack off');
-        sound.setAttribute('aria-pressed', 'true');
-      } catch {
-        sound.setAttribute('aria-label', 'Soundtrack unavailable');
-      }
-    } else {
-      soundtrack.pause();
-      sound.setAttribute('aria-label', 'Turn soundtrack on');
-      sound.setAttribute('aria-pressed', 'false');
-    }
-  });
-
-  soundtrack.volume = 0.35;
-  soundtrack.play().then(() => {
-    sound.setAttribute('aria-pressed', 'true');
-    sound.setAttribute('aria-label', 'Turn soundtrack off');
-  }).catch(() => {
-    const startAfterGesture = () => {
-      soundtrack.play().then(() => {
-        sound.setAttribute('aria-pressed', 'true');
-        sound.setAttribute('aria-label', 'Turn soundtrack off');
-      }).catch(() => {});
-      window.removeEventListener('pointerdown', startAfterGesture);
-      window.removeEventListener('keydown', startAfterGesture);
-    };
-    window.addEventListener('pointerdown', startAfterGesture, {once: true});
-    window.addEventListener('keydown', startAfterGesture, {once: true});
-  });
 
   function finish() {
     if (!active) return;
@@ -127,8 +91,8 @@ export function playOpening() {
     .set(intro, {backgroundColor: 'transparent'}, at + 1.25)
     .to(shutter, {scaleY: 0, duration: .53, ease: 'power3.inOut'}, at + 1.27);
 
-  Promise.allSettled(['write', 'slate', 'edit'].map(name => images.get(name).decode())).then(() => {
+  const ready = Promise.allSettled(['write', 'slate', 'edit'].map(name => images.get(name).decode()));
+  Promise.race([ready, new Promise(resolve => setTimeout(resolve, 420))]).then(() => {
     if (active) timeline.play();
   });
-  window.setTimeout(() => { if (active && timeline.paused()) timeline.play(); }, 500);
 }
