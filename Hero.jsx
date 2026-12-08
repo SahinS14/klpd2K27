@@ -15,6 +15,22 @@ let root;
 window.showHero = () => {
   root = createRoot(document.getElementById('page'));
   root.render(<><TrainHero /><FestivalHome /></>);
+  requestAnimationFrame(() => {
+    const soundtrack = document.querySelector('#site-soundtrack');
+    const soundButton = document.querySelector('#site-sound-toggle');
+    if (!soundtrack || !soundButton || soundButton.dataset.ready) return;
+    soundButton.dataset.ready = 'true';
+    soundtrack.volume = 0.7;
+    soundtrack.addEventListener('error', () => { soundButton.dataset.audioError = String(soundtrack.error?.code || 'unknown'); });
+    soundtrack.addEventListener('playing', () => { soundButton.setAttribute('aria-pressed', 'true'); soundButton.setAttribute('aria-label', 'Turn soundtrack off'); });
+    soundtrack.addEventListener('pause', () => { soundButton.setAttribute('aria-pressed', 'false'); soundButton.setAttribute('aria-label', 'Turn soundtrack on'); });
+    soundButton.addEventListener('click', async () => {
+      if (soundtrack.paused) {
+        try { await soundtrack.play(); }
+        catch { soundButton.setAttribute('aria-label', 'Soundtrack could not start. Tap to retry'); }
+      } else soundtrack.pause();
+    });
+  });
 };
 
 window.unmountHero = () => {
@@ -24,18 +40,4 @@ window.unmountHero = () => {
 
 playOpening();
 
-const soundtrack = document.querySelector('#site-soundtrack');
-const soundButton = document.querySelector('#site-sound-toggle');
-soundButton.addEventListener('click', async () => {
-  if (soundtrack.paused) {
-    try {
-      await soundtrack.play();
-      soundButton.setAttribute('aria-pressed', 'true');
-      soundButton.setAttribute('aria-label', 'Turn soundtrack off');
-    } catch {}
-  } else {
-    soundtrack.pause();
-    soundButton.setAttribute('aria-pressed', 'false');
-    soundButton.setAttribute('aria-label', 'Turn soundtrack on');
-  }
-});
+
