@@ -21,8 +21,8 @@ export function playOpening() {
   const light = intro.querySelector('.opening-light');
   const ink = title.querySelector('.opening-title-ink');
   const skip = intro.querySelector('.opening-skip');
-  const sound = intro.querySelector('.opening-sound');
-  const soundtrack = intro.querySelector('.opening-soundtrack');
+  const sound = document.querySelector('#site-sound-toggle');
+  const soundtrack = document.querySelector('#site-soundtrack');
   const shutter = intro.querySelectorAll('.opening-shutter');
   const timeline = gsap.timeline({paused: true, onComplete: finish});
   let active = true;
@@ -47,7 +47,6 @@ export function playOpening() {
     if (!active) return;
     active = false;
     timeline.kill();
-    soundtrack.pause();
     intro.close();
     document.documentElement.classList.remove('opening-active');
     window.removeEventListener('hashchange', finish);

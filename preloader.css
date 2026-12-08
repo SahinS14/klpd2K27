@@ -113,6 +113,20 @@ html.opening-active { overflow: hidden; overscroll-behavior: none; }
   mix-blend-mode: screen;
 }
 
+.site-sound-toggle {
+  position: fixed;
+  z-index: 10000;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  min-height: 44px;
+  padding: 0 16px;
+  background: #160f17;
+  color: #fff0d0;
+  border: 1px solid #fff0d055;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
 .opening-sound {
   position: absolute;
   right: max(16px, env(safe-area-inset-right));
