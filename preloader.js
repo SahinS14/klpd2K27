@@ -31,14 +31,14 @@ export function playOpening() {
     if (soundtrack.paused) {
       try {
         await soundtrack.play();
-        sound.textContent = 'Sound on';
+        sound.setAttribute('aria-label', 'Turn soundtrack off');
         sound.setAttribute('aria-pressed', 'true');
       } catch {
-        sound.textContent = 'Sound unavailable';
+        sound.setAttribute('aria-label', 'Soundtrack unavailable');
       }
     } else {
       soundtrack.pause();
-      sound.textContent = 'Sound off';
+      sound.setAttribute('aria-label', 'Turn soundtrack on');
       sound.setAttribute('aria-pressed', 'false');
     }
   });
