@@ -1,0 +1,114 @@
+html.opening-active { overflow: hidden; overscroll-behavior: none; }
+
+.opening-montage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #220f1a;
+  color: #fff0d0;
+}
+
+.opening-montage::backdrop { background: transparent; }
+
+.opening-pages {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #160e17;
+}
+
+.opening-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(.83);
+}
+
+.opening-scene:not([src]) { visibility: hidden; }
+
+.opening-reel {
+  position: absolute;
+  width: clamp(190px, 44vw, 760px);
+  right: -10%;
+  bottom: -22%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.opening-word {
+  position: absolute;
+  inset: auto 0 13%;
+  margin: 0;
+  font: 400 clamp(3rem, 12vw, 11rem)/1 "Archivo Black", "Arial Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.07em;
+  text-shadow: .055em .06em #231124, 0 .04em .3em #100a11;
+}
+
+.opening-title {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  translate: -50% -50%;
+  width: max-content;
+  visibility: hidden;
+  font: 400 min(10.8vw, 21svh)/1 "Archivo Black", "Arial Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -.075em;
+  text-shadow: .045em .05em #17101e;
+}
+
+.opening-title-ink {
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  text-shadow: none;
+  background: url("assets/preloader/standalone/projection.webp") center 15% / 100% auto;
+  background-clip: text;
+}
+
+.opening-shutter {
+  position: absolute;
+  inset-inline: 0;
+  height: 51%;
+  background: #100b13;
+  transform: scaleY(.12);
+}
+
+.opening-shutter:first-of-type { top: 0; transform-origin: top; }
+.opening-shutter:nth-of-type(2) { bottom: 0; transform-origin: bottom; }
+
+.opening-skip {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-height: 44px;
+  background: #160f17;
+  color: #fff0d0;
+  border-radius: 999px;
+}
+
+@media (max-aspect-ratio: 3/4) {
+  .opening-word { bottom: 23%; font-size: 18vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .opening-pages, .opening-word, .opening-shutter, .opening-title-ink { display: none; }
+}
+
+.opening-light {
+  position: absolute;
+  inset: -32%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(ellipse at 52% 50%, #ffc28355, #d55c2830 23%, transparent 59%);
+  mix-blend-mode: screen;
+}
