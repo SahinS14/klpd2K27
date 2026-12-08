@@ -20,15 +20,34 @@ export function playOpening() {
   const title = intro.querySelector('.opening-title');
   const light = intro.querySelector('.opening-light');
   const ink = title.querySelector('.opening-title-ink');
-  const skip = intro.querySelector('button');
+  const skip = intro.querySelector('.opening-skip');
+  const sound = intro.querySelector('.opening-sound');
+  const soundtrack = intro.querySelector('.opening-soundtrack');
   const shutter = intro.querySelectorAll('.opening-shutter');
   const timeline = gsap.timeline({paused: true, onComplete: finish});
   let active = true;
+
+  sound.addEventListener('click', async () => {
+    if (soundtrack.paused) {
+      try {
+        await soundtrack.play();
+        sound.textContent = 'Sound on';
+        sound.setAttribute('aria-pressed', 'true');
+      } catch {
+        sound.textContent = 'Sound unavailable';
+      }
+    } else {
+      soundtrack.pause();
+      sound.textContent = 'Sound off';
+      sound.setAttribute('aria-pressed', 'false');
+    }
+  });
 
   function finish() {
     if (!active) return;
     active = false;
     timeline.kill();
+    soundtrack.pause();
     intro.close();
     document.documentElement.classList.remove('opening-active');
     window.removeEventListener('hashchange', finish);

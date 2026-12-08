@@ -112,3 +112,14 @@ html.opening-active { overflow: hidden; overscroll-behavior: none; }
   background: radial-gradient(ellipse at 52% 50%, #ffc28355, #d55c2830 23%, transparent 59%);
   mix-blend-mode: screen;
 }
+
+.opening-sound {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px);
+  min-height: 44px;
+  background: #160f17;
+  color: #fff0d0;
+  border: 1px solid #fff0d055;
+  border-radius: 999px;
+}
