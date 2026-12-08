@@ -113,22 +113,6 @@ html.opening-active { overflow: hidden; overscroll-behavior: none; }
   mix-blend-mode: screen;
 }
 
-.site-sound-toggle {
-  position: relative;
-  z-index: 10001;
-  flex: 0 0 46px;
-  width: 46px;
-  height: 46px;
-  padding: 0;
-  border: 1px solid #fff0d550;
-  border-radius: 50%;
-  background: #100d21db;
-  color: #fff0d5;
-  font-size: 25px;
-  line-height: 1;
-  box-shadow: 0 3px 16px #09071299;
-  cursor: pointer;
-}
 .site-sound-toggle[aria-pressed="true"] { color: #ffcf70; box-shadow: 0 0 16px #ffb95777; }
 .site-sound-toggle:focus-visible { outline: 2px solid #ffbe7f; outline-offset: 2px; }
 
