@@ -114,18 +114,19 @@ html.opening-active { overflow: hidden; overscroll-behavior: none; }
 }
 
 .site-sound-toggle {
-  position: fixed;
-  z-index: 10000;
-  top: max(16px, env(safe-area-inset-top));
-  right: max(76px, calc(env(safe-area-inset-right) + 76px));
-  width: 44px;
-  height: 44px;
+  position: relative;
+  z-index: 10001;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
   padding: 0;
   border: 1px solid #fff0d550;
   border-radius: 50%;
   background: #100d21db;
   color: #fff0d5;
-  font-size: 22px;
+  font-size: 25px;
+  line-height: 1;
+  box-shadow: 0 3px 16px #09071299;
   cursor: pointer;
 }
 .site-sound-toggle[aria-pressed="true"] { color: #ffcf70; box-shadow: 0 0 16px #ffb95777; }

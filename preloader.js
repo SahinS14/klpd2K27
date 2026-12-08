@@ -43,6 +43,23 @@ export function playOpening() {
     }
   });
 
+  soundtrack.volume = 0.35;
+  soundtrack.play().then(() => {
+    sound.setAttribute('aria-pressed', 'true');
+    sound.setAttribute('aria-label', 'Turn soundtrack off');
+  }).catch(() => {
+    const startAfterGesture = () => {
+      soundtrack.play().then(() => {
+        sound.setAttribute('aria-pressed', 'true');
+        sound.setAttribute('aria-label', 'Turn soundtrack off');
+      }).catch(() => {});
+      window.removeEventListener('pointerdown', startAfterGesture);
+      window.removeEventListener('keydown', startAfterGesture);
+    };
+    window.addEventListener('pointerdown', startAfterGesture, {once: true});
+    window.addEventListener('keydown', startAfterGesture, {once: true});
+  });
+
   function finish() {
     if (!active) return;
     active = false;
