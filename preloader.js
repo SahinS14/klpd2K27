@@ -12,6 +12,7 @@ export function playOpening() {
   const intro = document.querySelector('#opening-montage');
   const navigation = performance.getEntriesByType('navigation')[0];
   if (!['', '#/', '#/home'].includes(location.hash) || navigation?.type === 'back_forward') return;
+  if (!intro || !intro.showModal) return;
 
   const montage = intro.querySelector('.opening-pages');
   const scene = montage.querySelector('.opening-scene');
@@ -126,8 +127,8 @@ export function playOpening() {
     .set(intro, {backgroundColor: 'transparent'}, at + 1.25)
     .to(shutter, {scaleY: 0, duration: .53, ease: 'power3.inOut'}, at + 1.27);
 
-  const ready = Promise.allSettled(['write', 'slate', 'edit'].map(name => images.get(name).decode()));
-  Promise.race([ready, new Promise(resolve => setTimeout(resolve, 420))]).then(() => {
+  Promise.allSettled(['write', 'slate', 'edit'].map(name => images.get(name).decode())).then(() => {
     if (active) timeline.play();
   });
+  window.setTimeout(() => { if (active && timeline.paused()) timeline.play(); }, 500);
 }
